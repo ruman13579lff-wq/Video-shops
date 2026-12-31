@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Ruman Shop — Online Store</title>
+<style>
+:root{--pink:#ed2864;--ink:#20212a;--muted:#777b87;--bg:#f5f6fa;--line:#eceef3;--orange:#ff8a35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+button,input{font:inherit}.top{position:sticky;top:0;z-index:5;background:#fff;padding:13px 14px 12px;box-shadow:0 2px 12px #1d24400d}
+.brandrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}.brand{font-weight:900;font-size:21px;letter-spacing:-.5px}.brand b{color:var(--pink)}.smallbtn{border:0;background:#fff;font-size:21px;padding:5px 8px}
+.searchrow{display:flex;gap:8px}.searchbox{display:flex;align-items:center;gap:8px;border:2px solid var(--pink);border-radius:13px;padding:0 11px;flex:1;min-width:0;height:45px}.searchbox span{font-size:18px}.searchbox input{border:0;outline:0;width:100%;min-width:0;font-size:14px}.searchbtn{background:var(--pink);color:#fff;border:0;border-radius:10px;padding:0 17px;font-weight:700}
+main{max-width:980px;margin:auto;padding:12px 12px 92px}.hero{height:142px;border-radius:17px;padding:18px;color:white;background:linear-gradient(115deg,#34116b,#9d236c 55%,#ff7b43);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;box-shadow:0 7px 18px #9d236c2b}.hero:after{content:"";position:absolute;width:190px;height:190px;border:28px solid #ffffff20;border-radius:50%;right:-35px;top:-65px}.hero small{font-weight:700;letter-spacing:1px}.hero h1{font-size:25px;margin:8px 0 4px}.hero p{font-size:12px;margin:0;color:#ffedf5}.hero button{margin-top:12px;width:max-content;border:0;border-radius:20px;background:#fff;color:#8b1e5a;padding:8px 15px;font-weight:800;font-size:12px}
+.categories{display:flex;gap:9px;overflow:auto;padding:14px 1px 5px;scrollbar-width:none}.categories::-webkit-scrollbar{display:none}.cat{white-space:nowrap;border:1px solid #f0d7e1;background:#fff;color:#4d4d58;border-radius:22px;padding:9px 14px;font-size:12px;font-weight:700}.cat.active{background:#fff0f5;color:var(--pink);border-color:#f7b7ce}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 11px}.sectionhead h2{font-size:19px;margin:0}.sectionhead a{font-size:12px;color:var(--pink);font-weight:700;text-decoration:none}
+.dealstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.deal{background:#fff;border-radius:13px;padding:8px;min-width:0}.deal .ph{height:90px;border-radius:9px}.deal strong{display:block;margin-top:7px;font-size:13px}.deal small{color:var(--pink);font-weight:700}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #1d244008;cursor:pointer;transition:transform .15s}.product:active{transform:scale(.985)}.photo{height:155px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#e8eaf5,#fbe5ed);color:#8d91a0}.photo img{width:100%;height:100%;object-fit:cover}.photo .placeholder{font-size:42px;opacity:.75}.tag{position:absolute;top:8px;left:8px;background:#ff4779;color:white;border-radius:6px;padding:4px 7px;font-size:10px;font-weight:800}.pinfo{padding:10px}.pname{font-size:13px;font-weight:700;line-height:1.35;min-height:34px}.price{display:flex;align-items:center;gap:7px;margin-top:8px}.price b{font-size:16px}.old{font-size:11px;color:#a0a2aa;text-decoration:line-through}.discount{margin-left:auto;background:#fff0d7;color:#e47a17;border-radius:6px;padding:4px 6px;font-size:10px;font-weight:800}.hint{font-size:10px;color:#9295a0;margin-top:6px}
+.empty{display:none;text-align:center;padding:30px;color:var(--muted);background:#fff;border-radius:12px}.footer{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px max(8px,env(safe-area-inset-bottom));box-shadow:0 -3px 14px #1d24400a}.navitem{border:0;background:none;color:#888b95;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:55px}.navitem span{font-size:20px}.navitem.active{color:var(--pink);font-weight:800}
+.notice{font-size:11px;color:#8b8e99;text-align:center;margin:17px 0 0}
+@media(min-width:650px){main{padding-left:20px;padding-right:20px}.products{grid-template-columns:repeat(4,minmax(0,1fr))}.photo{height:190px}.deal .ph{height:125px}.hero{height:175px}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brandrow"><div class="brand">RUMAN <b>SHOP</b></div><button class="smallbtn" aria-label="Account">♙</button></div>
+  <div class="searchrow"><label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="প্রোডাক্ট খুঁজুন..."></label><button class="searchbtn" onclick="filterProducts()">Search</button></div>
+</header>
+<main>
+  <section class="hero">
+    <small>WELCOME TO RUMAN SHOP</small>
+    <h1>পছন্দের পণ্য, এক জায়গায়!</h1>
+    <p>দারুণ সব পণ্য দেখুন এবং পছন্দের লিংকে যান।</p>
+    <button onclick="document.getElementById('all-products').scrollIntoView({behavior:'smooth'})">SHOP NOW →</button>
+  </section>
+  <nav class="categories" id="categories">
+    <button class="cat active" data-cat="সব">সব পণ্য</button>
+    <button class="cat" data-cat="ফ্যাশন">ফ্যাশন</button>
+    <button class="cat" data-cat="গ্যাজেট">গ্যাজেট</button>
+    <button class="cat" data-cat="ঘর">ঘর ও লাইফস্টাইল</button>
+    <button class="cat" data-cat="অন্যান্য">অন্যান্য</button>
+  </nav>
+  <div class="sectionhead"><h2>✨ আজকের ডিল</h2><a href="#all-products">সব দেখুন ›</a></div>
+  <div class="dealstrip">
+    <div class="deal"><div class="ph" style="background:linear-gradient(135deg,#fce4ec,#f8b9d0);display:grid;place-items:center;font-size:32px">🎁</div><strong>বিশেষ অফার</strong><small>নতুন কালেকশন</small></div>
+    <div class="deal"><div class="ph" style="background:linear-gradient(135deg,#e2f1ff,#b8d9ff);display:grid;place-items:center;font-size:32px">⌚</div><strong>ট্রেন্ডিং পণ্য</strong><small>দেখে নিন</small></div>
+    <div class="deal"><div class="ph" style="background:linear-gradient(135deg,#fff0d8,#ffd39b);display:grid;place-items:center;font-size:32px">🛍️</div><strong>সেরা কালেকশন</strong><small>এখনই দেখুন</small></div>
+  </div>
+  <div class="sectionhead" id="all-products"><h2>🔥 জনপ্রিয় প্রোডাক্ট</h2><a href="#all-products">Explore ›</a></div>
+  <div class="products" id="products"></div>
+  <div class="empty" id="empty">কোনো প্রোডাক্ট পাওয়া যায়নি।</div>
+  <p class="notice">প্রোডাক্টে চাপ দিলে নির্ধারিত কেনার ওয়েবসাইট খুলবে।</p>
+</main>
+<footer class="footer">
+  <button class="navitem active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>Home</button>
+  <button class="navitem" onclick="alert('যোগাযোগের তথ্য পরে যোগ করা যাবে।')"><span>✉</span>Messages</button>
+  <button class="navitem" onclick="alert('কার্ট ফিচার পরে যোগ করা যাবে।')"><span>🛒</span>Cart</button>
+  <button class="navitem" onclick="alert('অ্যাকাউন্ট ফিচার পরে যোগ করা যাবে।')"><span>♙</span>Account</button>
+</footer>
+<script>
+// EDIT PRODUCTS HERE: ছবি, নাম, দাম, ক্যাটাগরি এবং কেনার লিংক বদলান।
+const products = [
+ {name:"প্রোডাক্টের নাম ১",price:"৳ 499",oldPrice:"৳ 699",discount:"-29%",category:"ফ্যাশন",image:"",link:"https://example.com"},
+ {name:"প্রোডাক্টের নাম ২",price:"৳ 350",oldPrice:"৳ 450",discount:"-22%",category:"গ্যাজেট",image:"",link:"https://example.com"},
+ {name:"প্রোডাক্টের নাম ৩",price:"৳ 799",oldPrice:"৳ 999",discount:"-20%",category:"ঘর",image:"",link:"https://example.com"},
+ {name:"প্রোডাক্টের নাম ৪",price:"৳ 250",oldPrice:"",discount:"",category:"অন্যান্য",image:"",link:"https://example.com"},
+ {name:"প্রোডাক্টের নাম ৫",price:"৳ 599",oldPrice:"৳ 750",discount:"-20%",category:"ফ্যাশন",image:"",link:"https://example.com"},
+ {name:"প্রোডাক্টের নাম ৬",price:"৳ 1,200",oldPrice:"",discount:"",category:"গ্যাজেট",image:"",link:"https://example.com"}
+];
+let selectedCategory="সব";
+function render(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const list=products.filter(p=>(selectedCategory==="সব"||p.category===selectedCategory)&&p.name.toLowerCase().includes(q));
+ const root=document.getElementById('products');root.innerHTML='';
+ list.forEach(p=>{
+  const card=document.createElement('article');card.className='product';card.tabIndex=0;
+  const photo=document.createElement('div');photo.className='photo';
+  if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.name;photo.appendChild(img)}
+  else{const ph=document.createElement('div');ph.className='placeholder';ph.textContent='🛍️';photo.appendChild(ph)}
+  if(p.discount){const tag=document.createElement('span');tag.className='tag';tag.textContent=p.discount;photo.appendChild(tag)}
+  const info=document.createElement('div');info.className='pinfo';
+  const name=document.createElement('div');name.className='pname';name.textContent=p.name;
+  const price=document.createElement('div');price.className='price';
+  const amount=document.createElement('b');amount.textContent=p.price;price.appendChild(amount);
+  if(p.oldPrice){const old=document.createElement('span');old.className='old';old.textContent=p.oldPrice;price.appendChild(old)}
+  if(p.discount){const dis=document.createElement('span');dis.className='discount';dis.textContent=p.discount;price.appendChild(dis)}
+  const hint=document.createElement('div');hint.className='hint';hint.textContent='দেখতে বা কিনতে ট্যাপ করুন ↗';
+  info.append(name,price,hint);card.append(photo,info);
+  const go=()=>{if(p.link&&p.link!=="https://example.com")window.open(p.link,'_blank','noopener');else alert('এই পণ্যের আসল কেনার লিংক এখনো যোগ করা হয়নি।')};
+  card.addEventListener('click',go);card.addEventListener('keydown',e=>{if(e.key==='Enter')go()});root.appendChild(card);
+ });
+ document.getElementById('empty').style.display=list.length?'none':'block';
+}
+function filterProducts(){render()}
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('categories').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedCategory=b.dataset.cat;render()});
+render();
+</script>
+</body>
+</html>
